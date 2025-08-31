@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - redis_data:/data
+
+  redisinsight:
+    image: redislabs/redisinsight:latest
+    container_name: redisinsight
+    restart: always
+    ports:
+      - "${REDIS_INSIGHT_PORT}:8001"
+    volumes:
+      - redisinsight_data:/db
+
+volumes:
+  redis_data:
+  redisinsight_data:
